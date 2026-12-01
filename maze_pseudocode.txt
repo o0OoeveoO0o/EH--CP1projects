@@ -1,52 +1,141 @@
 #EH Pseudocode maze generator p1
 
 GRID SKETCH:
-_________________     _________________________
-|    |___________|    _____     ___________    |
-|    |         ______|     |   |____       |   |
-|    |________|    ________|   |      _____|   |
-|_________    _________________|____     ______|
-|        _|   |_________       |__     __|   |_|
-|        |_________    |         _|   |__      |    
-|        ____|         |________|        |___| | 
-|________|       ___________________|__________|
-|__________________      ________|   _______   |
-|____     _________|    |        |   |      |__
-| ___|    |        |    |_______|    |_______  |
-| |__     |        |__________     |___________|
-|___|     |___________________|   |            |
-|_________________    ____________|_________|  |
-|          |             |      _______________|
-|______________________________________________|
-FUNCTION setup_screen
-    # Job: create the screen and the drawing turtle
-    ...
+Legend:
+
+S = Start
+E = End
+P = Guaranteed Path
+W = Wall
+. = Empty Space
++---+---+---+---+---+---+
+| S | P | P | W | . | . |
++---+---+---+---+---+---+
+| . | W | P | W | . | . |
++---+---+---+---+---+---+
+| . | W | P | P | P | . |
++---+---+---+---+---+---+
+| . | W | W | W | P | . |
++---+---+---+---+---+---+
+| . | . | . | . | P | . |
++---+---+---+---+---+---+
+| . | . | . | . | P | E |
++---+---+---+---+---+---+
+FUNCTION setup_screen 
+    Set screen size 
+    Set background color 
+    Create drawing turtle called pen 
+    Hide turtle Lift pen up 
+    Set drawing speed to fastest 
+    Return pen and screen 
+END FUNCTION
 
 FUNCTION carve_path(grid)
-    # Job: mark a path from the top-left to the bottom-right
-    ...
+Set row = 0
+Set col = 0
+
+Mark grid[row][col] as PATH
+WHILE row is not last row OR col is not last column
+    IF row is last row 
+        Move right
+        col = col + 1 
+    ELSE IF col is last column 
+            Move down
+            row = row + 1 
+    ELSE
+        Randomly choose: 
+            Move right
+             OR
+            Move down 
+        IF move right 
+            col = col + 1 
+        IF move down 
+            row = row + 1 
+    Mark grid[row][col] as PATH
+    END WHILE 
+END FUNCTION
 
 FUNCTION generate_maze
-    # Job: build the grid, carve the path, then fill in random walls
-    ...
+Create empty grid
+Fill every cell with OPEN SPACE
+Call carve_path(grid)
+FOR every cell in grid
+    IF cell is not part of PATH
+        Randomly decide whether cell becomes a WALL
+        If chosen
+            Mark cell as WALL
+        END IF
+    END FOR
+    Return grid
+END FUNCTION
 
 FUNCTION draw_square(pen, x, y, color)
-    # Job: draw one filled square
-    ...
+    Move pen to x, y
+    Put pen down 
+    Set fill color 
+    Begin fill 
+    Draw four equal sides 
+    End fill 
+    Lift pen up 
+END FUNCTION
 
 FUNCTION draw_maze(pen, grid)
-    # Job: draw every cell in the grid
-    ...
+    FOR each row in grid 
+        FOR each column in grid 
+            Calculate screen position 
+            IF cell is WALL
+                Draw black square 
+            ELSE 
+                Draw white square 
+            IF cell is START 
+                Draw green square 
+            IF cell is END
+                Draw red square 
+        END FOR 
+    END FOR
+END FUNCTION
 
 FUNCTION main
-    # Job: put it all together
-    ...
+    Get pen and screen from setup_screen 
+    Create maze using generate_maze 
+    Draw maze using draw_maze 
+    Keep window open 
+    END FUNCTION
 
 TRACE OF carve_path:
-Start: row 0, col 0
-Move 1: ...
-Move 2: ...
-(keep going until you reach the end)
+SStart: row 0, col 0
+
+Move 1: Right
+row 0, col 1
+
+Move 2: Right
+row 0, col 2
+
+Move 3: Down
+row 1, col 2
+
+Move 4: Down
+row 2, col 2
+
+Move 5: Right
+row 2, col 3
+
+Move 6: Right
+row 2, col 4
+
+Move 7: Down
+row 3, col 4
+
+Move 8: Down
+row 4, col 4
+
+Move 9:
+Down row 5, col 4
+
+Move 10: Right 
+row 5, col 5 
+
+Reached the end cell.
 
 WHAT MY TRACE TAUGHT ME:
-(did you find a problem? what did you change?)
+I Considered randomply moving up, down, left or right. During tracing, but I realized many other problems for example ''THAT WOULD GET STUCK IN A LOOP!!'' so to fix tis my paths only move right down which helps me to ensure that the path will stay in the grid and that the path will reach an end.
