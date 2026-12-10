@@ -1,0 +1,22 @@
+EH PSEUDOCODE IDK
+
+
+FUNCTION PLayer stats:
+    SET playerHealth = 4
+    SET playerDamage = -1
+    SET inventory = []
+END FUNCTION
+
+FUNCITON enemy stats:
+    SET enemyhealth = 2
+    SETenemy damage = -1
+END FUNCTION
+
+FUNCTION followersdamage:
+    SET followerDamage = -2
+    SET follower health = 7
+END Function
+FUNCITON boss:
+    SET bossdamage= -9999999999
+
+
