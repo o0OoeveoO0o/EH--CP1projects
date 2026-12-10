@@ -1,0 +1,218 @@
+Player Variables
+playerHealth = 4
+playerDamage = 1
+currentLocation = "Safe House"
+inventory = [] ← List
+gameRunning = True
+Enemy Variables
+enemyHealth = 2
+enemyDamage = 1
+Wilson Follower Variables
+followerHealth = 7
+followerDamage = 2
+Boss Variables
+projectionistDefeated = False
+sammyDefeated = False
+cursedAliceDefeated = False
+Item Variables
+hasBone = False
+hasInkBottle = False
+hasWrench = False
+hasBendyPlush = False
+hasGentPipe = False
+hasPan = False
+hasTommyGun = False
+Room Completion Variables
+artistRestCleared = False
+abyssCleared = False
+lowerLevelsCleared = False
+musicDepartmentCleared = False
+tunnelsCleared = False
+gentWorkshopCleared = False
+Tommy Gun Code
+gunCode = "x-x-x-x"
+codeFound = False
+
+Function: startGame()
+Display story introduction
+Display:
+"Henry never came. The cycle is broken. You are Boris. For the first time, you must explore the machine alone."
+Set starting stats
+Call gameLoop()
+
+Function: showStats()
+Display:
+Health
+Damage
+Current weapon
+Inventory
+Current location
+
+Function: movePlayer()
+Display connected locations
+Ask player where they want to go
+IF choice is valid
+Change currentLocation
+ELSE
+Display "You cannot go there."
+
+
+Function: checkLocation()
+IF currentLocation = Safe House
+Display description
+IF currentLocation = Studio
+Display description
+IF currentLocation = Artist's Rest
+IF room not cleared
+
+    Start enemy combat
+
+    Give Bacon Soup
+
+    Mark room cleared
+IF currentLocation = Abyss
+IF room not cleared
+
+    Start enemy combat
+
+    Mark room cleared
+IF currentLocation = Lower Levels
+IF special enemy alive
+
+    Start combat
+
+    Give Ink Bottle
+
+    hasInkBottle = True
+IF currentLocation = Projectionist Floor
+Start Projectionist event
+IF currentLocation = Music Department
+Start Sammy Lawrence boss fight
+IF currentLocation = Tunnels
+Spawn Wilson Followers
+IF currentLocation = Porter's Floor
+Start escape sequence
+IF currentLocation = Sammy Lawrence Floor
+Start escape sequence with Ink Demon
+Spawn Wilson Followers
+IF currentLocation = Gent Workshop
+Fight Wilson Follower
+
+Obtain Wrench
+
+hasWrench = True
+IF currentLocation = Angel Stage
+Start Cursed Alice boss
+IF currentLocation = Floor 414
+Start final enemy wave
+IF currentLocation = Ink Machine
+Check victory requirements
+
+
+Function: combat(enemy)
+WHILE enemyHealth > 0 AND playerHealth > 0
+Display actions
+
+1. Attack
+2. Use Item
+3. Run
+
+Ask player for choice
+
+IF Attack
+
+    enemy loses playerDamage health
+
+IF Use Item
+
+    Use selected item
+
+IF Run
+
+    Escape battle
+
+    BREAK
+
+IF enemy still alive
+
+    player loses enemyDamage health
+END WHILE
+IF playerHealth <= 0
+Call loseGame()
+
+
+Function: bossCombat(boss)
+Display boss introduction
+IF boss attacks
+Player instantly dies
+
+Call loseGame()
+Player must complete objective instead
+Examples:
+Projectionist Floor = survive and get Bone
+Angel Stage = find Bendy Plush before Alice finds you
+
+Function: pickUpItem(item)
+Add item to inventory
+IF item = Bacon Soup
+Increase health by 1
+IF item = Gent Pipe
+Increase damage by 2
+IF item = Pan
+Increase damage by 3
+IF item = Tommy Gun
+Increase damage greatly
+Display item obtained message
+
+Function: findCode()
+Player discovers code pieces in different rooms
+Store each code piece
+IF all pieces found
+codeFound = True
+
+Unlock Tommy Gun
+
+Function: checkVictory()
+IF hasBone = True AND hasInkBottle = True AND hasWrench = True AND hasBendyPlush = True
+Display ending
+
+Call winGame()
+ELSE
+Display:
+"You are missing important items."
+
+
+Function: winGame()
+Display:
+"The machine falls silent. For the first time, Boris is free."
+Ask player if they want to replay
+IF yes
+Call restartGame()
+ELSE
+gameRunning = False
+
+BREAK
+
+
+Function: loseGame()
+Display:
+"The darkness of the machine consumes Boris."
+Ask player if they want to try again
+IF yes
+Call restartGame()
+ELSE
+gameRunning = False
+
+BREAK
+
+
+Function: restartGame()
+Reset:
+Health
+Damage
+Inventory
+Boss progress
+Item progress
+Room progress
+Return to Safe House
+Call gameLoop()
