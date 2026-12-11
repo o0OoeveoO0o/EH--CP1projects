@@ -1,218 +1,315 @@
-Player Variables
-playerHealth = 4
-playerDamage = 1
+EH Final project - Computer Programming 1
+Boris in the horrors of the machine
+
+playerHealth = 10
+playerDamage = 2
+playerDefense = 0
 currentLocation = "Safe House"
-inventory = [] ← List
-gameRunning = True
-Enemy Variables
-enemyHealth = 2
-enemyDamage = 1
-Wilson Follower Variables
-followerHealth = 7
-followerDamage = 2
-Boss Variables
-projectionistDefeated = False
-sammyDefeated = False
-cursedAliceDefeated = False
-Item Variables
-hasBone = False
-hasInkBottle = False
-hasWrench = False
-hasBendyPlush = False
-hasGentPipe = False
-hasPan = False
-hasTommyGun = False
-Room Completion Variables
-artistRestCleared = False
-abyssCleared = False
-lowerLevelsCleared = False
-musicDepartmentCleared = False
-tunnelsCleared = False
-gentWorkshopCleared = False
-Tommy Gun Code
-gunCode = "x-x-x-x"
-codeFound = False
+inventory = []
+gameRunning = true
 
-Function: startGame()
-Display story introduction
-Display:
-"Henry never came. The cycle is broken. You are Boris. For the first time, you must explore the machine alone."
-Set starting stats
-Call gameLoop()
+hasBone = false
+hasInkBottle = false
+hasWrench = false
+hasBendyPlush = false
 
-Function: showStats()
-Display:
-Health
-Damage
-Current weapon
-Inventory
-Current location
-
-Function: movePlayer()
-Display connected locations
-Ask player where they want to go
-IF choice is valid
-Change currentLocation
-ELSE
-Display "You cannot go there."
+artistCleared = false
+abyssCleared = false
+lowerCleared = false
+musicCleared = false
+workshopCleared = false
+projectionistDone = false
+aliceDone = false
 
 
-Function: checkLocation()
-IF currentLocation = Safe House
-Display description
-IF currentLocation = Studio
-Display description
-IF currentLocation = Artist's Rest
-IF room not cleared
-
-    Start enemy combat
-
-    Give Bacon Soup
-
-    Mark room cleared
-IF currentLocation = Abyss
-IF room not cleared
-
-    Start enemy combat
-
-    Mark room cleared
-IF currentLocation = Lower Levels
-IF special enemy alive
-
-    Start combat
-
-    Give Ink Bottle
-
-    hasInkBottle = True
-IF currentLocation = Projectionist Floor
-Start Projectionist event
-IF currentLocation = Music Department
-Start Sammy Lawrence boss fight
-IF currentLocation = Tunnels
-Spawn Wilson Followers
-IF currentLocation = Porter's Floor
-Start escape sequence
-IF currentLocation = Sammy Lawrence Floor
-Start escape sequence with Ink Demon
-Spawn Wilson Followers
-IF currentLocation = Gent Workshop
-Fight Wilson Follower
-
-Obtain Wrench
-
-hasWrench = True
-IF currentLocation = Angel Stage
-Start Cursed Alice boss
-IF currentLocation = Floor 414
-Start final enemy wave
-IF currentLocation = Ink Machine
-Check victory requirements
+FUNCTION startGame()
+    print "Henry never came. The cycle is broken."
+    print "You are Boris now. You have to explore alone."
+    CALL gameLoop()
+END FUNCTION
 
 
-Function: combat(enemy)
-WHILE enemyHealth > 0 AND playerHealth > 0
-Display actions
-
-1. Attack
-2. Use Item
-3. Run
-
-Ask player for choice
-
-IF Attack
-
-    enemy loses playerDamage health
-
-IF Use Item
-
-    Use selected item
-
-IF Run
-
-    Escape battle
-
-    BREAK
-
-IF enemy still alive
-
-    player loses enemyDamage health
-END WHILE
-IF playerHealth <= 0
-Call loseGame()
+FUNCTION gameLoop()
+    WHILE gameRunning == true
+        CALL showStats()
+        CALL showRoom()
+        
+        print "What do you want to do?"
+        print "1. Move to another place"
+        print "2. Look at inventory"
+        print "3. Quit game"
+        
+        choice = input from player
+        
+        IF choice == 1 THEN
+            CALL move()
+        ELSE IF choice == 2 THEN
+            CALL showInventory()
+        ELSE IF choice == 3 THEN
+            gameRunning = false
+            print "Game ended"
+        END IF
+    END WHILE
+END FUNCTION
 
 
-Function: bossCombat(boss)
-Display boss introduction
-IF boss attacks
-Player instantly dies
-
-Call loseGame()
-Player must complete objective instead
-Examples:
-Projectionist Floor = survive and get Bone
-Angel Stage = find Bendy Plush before Alice finds you
-
-Function: pickUpItem(item)
-Add item to inventory
-IF item = Bacon Soup
-Increase health by 1
-IF item = Gent Pipe
-Increase damage by 2
-IF item = Pan
-Increase damage by 3
-IF item = Tommy Gun
-Increase damage greatly
-Display item obtained message
-
-Function: findCode()
-Player discovers code pieces in different rooms
-Store each code piece
-IF all pieces found
-codeFound = True
-
-Unlock Tommy Gun
-
-Function: checkVictory()
-IF hasBone = True AND hasInkBottle = True AND hasWrench = True AND hasBendyPlush = True
-Display ending
-
-Call winGame()
-ELSE
-Display:
-"You are missing important items."
+FUNCTION showStats()
+    print "Health: " + playerHealth
+    print "Damage: " + playerDamage
+    print "Defense: " + playerDefense
+    print "You are in: " + currentLocation
+END FUNCTION
 
 
-Function: winGame()
-Display:
-"The machine falls silent. For the first time, Boris is free."
-Ask player if they want to replay
-IF yes
-Call restartGame()
-ELSE
-gameRunning = False
-
-BREAK
+FUNCTION showInventory()
+    IF inventory is empty THEN
+        print "You have nothing"
+    ELSE
+        print inventory
+    END IF
+END FUNCTION
 
 
-Function: loseGame()
-Display:
-"The darkness of the machine consumes Boris."
-Ask player if they want to try again
-IF yes
-Call restartGame()
-ELSE
-gameRunning = False
+FUNCTION move()
+    print "Where do you want to go?"
+    
+    IF currentLocation == "Safe House" THEN
+        print "Studio or Artist Rest"
+    ELSE IF currentLocation == "Studio" THEN
+        print "Safe House, Artist Rest or Abyss"
+    ELSE IF currentLocation == "Artist Rest" THEN
+        print "Studio or Abyss"
+    ELSE IF currentLocation == "Abyss" THEN
+        print "Studio, Lower Levels or Projectionist Floor"
+    ELSE IF currentLocation == "Lower Levels" THEN
+        print "Abyss, Music Department or Gent Workshop"
+    ELSE IF currentLocation == "Projectionist Floor" THEN
+        print "Abyss"
+    ELSE IF currentLocation == "Music Department" THEN
+        print "Lower Levels or Tunnels"
+    ELSE IF currentLocation == "Tunnels" THEN
+        print "Music Department or Gent Workshop"
+    ELSE IF currentLocation == "Gent Workshop" THEN
+        print "Lower Levels, Tunnels or Angel Stage"
+    ELSE IF currentLocation == "Angel Stage" THEN
+        print "Gent Workshop or Ink Machine"
+    ELSE IF currentLocation == "Ink Machine" THEN
+        print "You are at the end"
+    END IF
+    
+    newLocation = input from player
+    
+    // simple check
+    currentLocation = newLocation
+END FUNCTION
 
-BREAK
+
+FUNCTION showRoom()
+    IF currentLocation == "Safe House" THEN
+        print "You are in the Safe House"
+        
+    ELSE IF currentLocation == "Studio" THEN
+        print "You are in the Studio"
+        
+    ELSE IF currentLocation == "Artist Rest" THEN
+        print "You are in the Artist Rest"
+        IF artistCleared == false THEN
+            CALL fight("Lost One", 6, 2)
+            artistCleared = true
+            playerHealth = playerHealth + 2
+            print "You found bacon soup and healed"
+        END IF
+        
+    ELSE IF currentLocation == "Abyss" THEN
+        print "You are in the Abyss"
+        IF abyssCleared == false THEN
+            CALL fight("Searcher", 8, 3)
+            abyssCleared = true
+        END IF
+        
+    ELSE IF currentLocation == "Lower Levels" THEN
+        print "You are in the Lower Levels"
+        IF lowerCleared == false THEN
+            CALL fight("Special Enemy", 10, 3)
+            lowerCleared = true
+            hasInkBottle = true
+            ADD "Ink Bottle" to inventory
+            print "You got the Ink Bottle"
+        END IF
+        
+    ELSE IF currentLocation == "Projectionist Floor" THEN
+        print "You are on the Projectionist Floor"
+        IF projectionistDone == false THEN
+            CALL projectionistFight()
+            projectionistDone = true
+            hasBone = true
+            ADD "Bone" to inventory
+            print "You got the Bone"
+        END IF
+        
+    ELSE IF currentLocation == "Music Department" THEN
+        print "You are in the Music Department"
+        IF musicCleared == false THEN
+            CALL fight("Sammy", 15, 4)
+            musicCleared = true
+            playerDamage = playerDamage + 1
+            print "You got stronger"
+        END IF
+        
+    ELSE IF currentLocation == "Tunnels" THEN
+        print "You are in the Tunnels"
+        CALL fight("Wilson Follower", 12, 3)
+        
+    ELSE IF currentLocation == "Gent Workshop" THEN
+        print "You are in the Gent Workshop"
+        IF workshopCleared == false THEN
+            CALL fight("Wilson Follower", 12, 3)
+            workshopCleared = true
+            hasWrench = true
+            ADD "Wrench" to inventory
+            playerDefense = playerDefense + 1
+            print "You got the Wrench"
+        END IF
+        
+    ELSE IF currentLocation == "Angel Stage" THEN
+        print "You are on the Angel Stage"
+        IF aliceDone == false THEN
+            CALL fight("Cursed Alice", 25, 6)
+            aliceDone = true
+            hasBendyPlush = true
+            ADD "Bendy Plush" to inventory
+            playerDamage = playerDamage + 2
+            print "You beat Alice and got the plush"
+        END IF
+        
+    ELSE IF currentLocation == "Ink Machine" THEN
+        CALL checkWin()
+    END IF
+END FUNCTION
 
 
-Function: restartGame()
-Reset:
-Health
-Damage
-Inventory
-Boss progress
-Item progress
-Room progress
-Return to Safe House
-Call gameLoop()
+FUNCTION fight(enemyName, enemyHP, enemyDMG)
+    print "A " + enemyName + " appears!"
+    
+    WHILE enemyHP > 0 AND playerHealth > 0
+        print "1. Attack"
+        print "2. Run"
+        
+        action = input from player
+        
+        IF action == 1 THEN
+            enemyHP = enemyHP - playerDamage
+            print "You hit for " + playerDamage
+        ELSE IF action == 2 THEN
+            print "You ran"
+            BREAK
+        END IF
+        
+        IF enemyHP > 0 THEN
+            realDamage = enemyDMG - playerDefense
+            IF realDamage < 1 THEN
+                realDamage = 1
+            END IF
+            playerHealth = playerHealth - realDamage
+            print "Enemy hit you for " + realDamage
+        END IF
+    END WHILE
+    
+    IF playerHealth <= 0 THEN
+        CALL lose()
+    ELSE
+        print "You won the fight"
+    END IF
+END FUNCTION
+
+
+FUNCTION projectionistFight()
+    print "The Projectionist is too strong"
+    print "You need to survive and grab the bone"
+    
+    count = 1
+    WHILE count <= 4
+        print "Round " + count
+        print "1. Hide"
+        print "2. Go for the bone"
+        
+        choice = input from player
+        
+        IF choice == 2 AND count >= 3 THEN
+            print "You got the bone and escaped"
+            BREAK
+        ELSE
+            playerHealth = playerHealth - 2
+            print "Almost got caught"
+            IF playerHealth <= 0 THEN
+                CALL lose()
+            END IF
+        END IF
+        count = count + 1
+    END WHILE
+END FUNCTION
+
+
+FUNCTION checkWin()
+    IF hasBone == true AND hasInkBottle == true AND hasWrench == true AND hasBendyPlush == true THEN
+        print "You put all the items in the machine"
+        print "The machine stops. You are free."
+        CALL win()
+    ELSE
+        print "You still need more items"
+        print "Need: Bone, Ink Bottle, Wrench, Bendy Plush"
+    END IF
+END FUNCTION
+
+
+FUNCTION win()
+    print "YOU WIN"
+    print "Play again? yes or no"
+    answer = input from player
+    
+    IF answer == "yes" THEN
+        CALL restart()
+    ELSE
+        gameRunning = false
+    END IF
+END FUNCTION
+
+
+FUNCTION lose()
+    print "YOU DIED"
+    print "Try again? yes or no"
+    answer = input from player
+    
+    IF answer == "yes" THEN
+        CALL restart()
+    ELSE
+        gameRunning = false
+    END IF
+END FUNCTION
+
+
+FUNCTION restart()
+    playerHealth = 10
+    playerDamage = 2
+    playerDefense = 0
+    currentLocation = "Safe House"
+    inventory = []
+    hasBone = false
+    hasInkBottle = false
+    hasWrench = false
+    hasBendyPlush = false
+    artistCleared = false
+    abyssCleared = false
+    lowerCleared = false
+    musicCleared = false
+    workshopCleared = false
+    projectionistDone = false
+    aliceDone = false
+    
+    print "Starting again..."
+    CALL gameLoop()
+END FUNCTION
+
+
+// program starts here
+CALL startGame()
