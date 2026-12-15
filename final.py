@@ -1,4 +1,5 @@
 #EH FINAL I hope i die WAAAAA
+# Final Project - Text Adventure
 # Computer Programming 1
 # Boris game
 
@@ -24,285 +25,423 @@ projectionist_done = False
 alice_done = False
 
 
-def show_stats():
-    print("\n--- Stats ---")
-    print("Health:", player_health)
-    print("Damage:", player_damage)
-    print("Defense:", player_defense)
-    print("Location:", current_location)
-    print("Inventory:", inventory)
-    print("-------------")
+def stats(h, d, de, l, b):
+    print()
+    print("Health:", h)
+    print("Damage:", d)
+    print("Defense:", de)
+    print("Location:", l)
+    print("Items:", b)
+    print()
 
 
-def show_inventory():
-    if len(inventory) == 0:
-        print("You have nothing.")
+def show_bag(b):
+    if len(b) == 0:
+        print("nothing here")
     else:
-        print("You are carrying:", inventory)
+        print(b)
 
 
-def fight(enemy_name, enemy_hp, enemy_dmg):
-    global player_health
+def fight(enemy, hp, edmg, health, dmg, def_):
+    print()
+    print(enemy, "appeared")
 
-    print("\nA", enemy_name, "appears!")
-    
-    while enemy_hp > 0 and player_health > 0:
-        print("\n1. Attack")
-        print("2. Run")
-        choice = input("What do you do? ")
+    while hp > 0 and health > 0:
+        print("1 Attack")
+        print("2 Run")
+        ch = input("? ")
 
-        if choice == "1":
-            enemy_hp = enemy_hp - player_damage
-            print("You hit the enemy for", player_damage, "damage.")
-        elif choice == "2":
-            print("You ran away.")
+        if ch == "1":
+            hp = hp - dmg
+            print("hit for", dmg)
+        elif ch == "2":
+            print("ran")
             break
         else:
-            print("Invalid choice.")
+            print("no")
 
-        if enemy_hp > 0:
-            damage = enemy_dmg - player_defense
-            if damage < 1:
-                damage = 1
-            player_health = player_health - damage
-            print("The enemy hit you for", damage, "damage.")
-            print("Your health is now:", player_health)
+        if hp > 0:
+            hit = edmg - def_
+            if hit < 1:
+                hit = 1
+            health = health - hit
+            print("got hit", hit)
+            print("hp:", health)
 
-    if player_health <= 0:
-        lose_game()
-    elif enemy_hp <= 0:
-        print("You defeated the", enemy_name)
+    return health
 
 
-def projectionist_fight():
-    global player_health, has_bone
+print("Henry never came")
+print("cycle broken")
+print("you are Boris")
+print()
 
-    print("\nThe Projectionist is here... he is too strong.")
-    print("You need to survive and try to get the bone.")
+while run == True:
 
-    for i in range(1, 5):
-        print("\nRound", i)
-        print("1. Hide")
-        print("2. Go for the bone")
-        choice = input("> ")
+    stats(health, dmg, def_, loc, bag)
 
-        if choice == "2" and i >= 3:
-            print("You grabbed the bone and escaped!")
-            has_bone = True
-            inventory.append("Bone")
-            return
+    if loc == "Safe House":
+        print("Safe House")
+
+    elif loc == "Studio":
+        print("Studio")
+
+    elif loc == "Artist Rest":
+        print("Artist Rest")
+        if art == False:
+            health = fight("Lost One", 2, 1, health, dmg, def_)
+            if health > 0:
+                art = True
+                health = health + 1
+                print("soup +1")
+
+    elif loc == "Abyss":
+        print("Abyss")
+        if ab == False:
+            health = fight("Searcher", 2, 1, health, dmg, def_)
+            if health > 0:
+                ab = True
+                print("found The Pan")
+                pan = True
+                dmg = dmg + 2
+                bag.append("The Pan")
+
+    elif loc == "Lower Levels":
+        print("Lower Levels")
+        if low == False:
+            health = fight("Special Enemy", 2, 1, health, dmg, def_)
+            if health > 0:
+                low = True
+                ink = True
+                bag.append("Ink Bottle")
+                print("got ink bottle")
+
+    elif loc == "Projectionist Floor":
+        print("Projectionist Floor")
+        if proj == False:
+            print("too strong, just survive")
+
+            print("Round 1")
+            print("1 Hide")
+            print("2 Go for bone")
+            c = input("> ")
+            if c != "2":
+                health = health - 1
+                print("close...", health)
+
+            if health > 0:
+                print("Round 2")
+                print("1 Hide")
+                print("2 Go for bone")
+                c = input("> ")
+                if c != "2":
+                    health = health - 1
+                    print("close...", health)
+
+            if health > 0:
+                print("Round 3")
+                print("1 Hide")
+                print("2 Go for bone")
+                c = input("> ")
+                if c == "2":
+                    print("got bone")
+                    bone = True
+                    bag.append("Bone")
+                    proj = True
+                else:
+                    health = health - 1
+
+    elif loc == "Music Department":
+        print("Music Department")
+        if mus == False:
+            health = fight("Sammy", 2, 1, health, dmg, def_)
+            if health > 0:
+                mus = True
+                dmg = dmg + 1
+                print("stronger")
+
+    elif loc == "Tunnels":
+        print("Tunnels")
+        health = fight("Wilson Follower", 7, 2, health, dmg, def_)
+
+    elif loc == "Porter Floor":
+        print("Porter Floor")
+        if port == False:
+            print("you are Porter")
+            print("survive Wilson")
+
+            print("R1")
+            print("1 Hide")
+            print("2 Run")
+            c = input("> ")
+            if c != "2":
+                health = health - 1
+
+            if health > 0:
+                print("R2")
+                print("1 Hide")
+                print("2 Run")
+                c = input("> ")
+                if c != "2":
+                    health = health - 1
+
+            if health > 0:
+                print("R3")
+                print("1 Hide")
+                print("2 Run")
+                c = input("> ")
+                if c == "2":
+                    print("survived as Porter")
+                    port = True
+                else:
+                    health = health - 1
+
+            if port == True and sam == True and code == False:
+                print("got paper")
+                print("code is Idkwhat to put here")
+                code = True
+                bag.append("Tommy Code")
+
+    elif loc == "Sammy Lawrence Floor":
+        print("Sammy Lawrence Floor")
+        if sam == False:
+            print("you are Sammy")
+            print("survive Ink Demon")
+
+            print("round one")
+            print("1 Hide")
+            print("2 Run")
+            c = input("> ")
+            if c != "2":
+                health = health - 1
+                print("close", health)
+
+            if health > 0:
+                print("round two")
+                print("1 Hide")
+                print("2 Run")
+                c = input("> ")
+                if c != "2":
+                    health = health - 1
+
+            if health > 0:
+                print("last round")
+                print("1 Hide")
+                print("2 Run")
+                c = input("> ")
+                if c == "2":
+                    print("survived as Sammy")
+                    sam = True
+                else:
+                    health = health - 1
+
+            if port == True and sam == True and code == False:
+                print("got the code paper")
+                print("Idkwhat to put here")
+                code = True
+                bag.append("Tommy Code")
+
+            if code == True and tommy == False:
+                print("use tommy code? yes/no")
+                a = input("> ")
+                if a == "yes":
+                    print("tommy gun on")
+                    tommy = True
+                    dmg = 1000
+                    bag.append("Tommy Gun")
+                    print("damage 1000")
+
+    elif loc == "Gent Workshop":
+        print("Gent Workshop")
+        if work == False:
+            health = fight("Wilson Follower", 7, 2, health, dmg, def_)
+            if health > 0:
+                work = True
+                wrench = True
+                bag.append("Wrench")
+                if pipe == False:
+                    pipe = True
+                    dmg = dmg + 1
+                    bag.append("Gent Pipe")
+                    print("got wrench + pipe")
+                else:
+                    print("got wrench")
+
+    elif loc == "Angel Stage":
+        print("Angel Stage")
+        if ali == False:
+            print("Alice here")
+            print("get the plush")
+
+            print("1")
+            print("1 Hide")
+            print("2 Search")
+            c = input("> ")
+            if c != "2":
+                health = health - 1
+
+            if health > 0:
+                print("2")
+                print("1 Hide")
+                print("2 Search")
+                c = input("> ")
+                if c != "2":
+                    health = health - 1
+
+            if health > 0:
+                print("3")
+                print("1 Hide")
+                print("2 Search")
+                c = input("> ")
+                if c == "2":
+                    print("got plush")
+                    plush = True
+                    bag.append("Bendy Plush")
+                    ali = True
+                else:
+                    health = health - 1
+
+    elif loc == "Floor 414":
+        if f414 == False:
+            print("Floor 414")
+            health = fight("Ink Creature", 2, 1, health, dmg, def_)
+            if health > 0:
+                health = fight("Ink Creature", 2, 1, health, dmg, def_)
+            if health > 0:
+                health = fight("Ink Creature", 2, 1, health, dmg, def_)
+            if health > 0:
+                f414 = True
+                print("survived")
         else:
-            player_health = player_health - 2
-            print("Almost got caught... health now:", player_health)
-            if player_health <= 0:
-                lose_game()
-                return
+            print("done already")
 
-
-def check_win():
-    if has_bone and has_ink and has_wrench and has_plush:
-        print("\nYou put all the items into the Ink Machine...")
-        print("Something happens... the machine goes quiet.")
-        print("You think you won? (this part is still unfinished)")
-        win_game()
-    else:
-        print("\nYou still need more items.")
-        print("You need: Bone, Ink Bottle, Wrench, Bendy Plush")
-
-
-def win_game():
-    global game_running
-    print("\n=== YOU WIN? ===")
-    print("Play again? (yes/no)")
-    answer = input("> ")
-    if answer.lower() == "yes":
-        restart()
-    else:
-        game_running = False
-        print("Thanks for playing.")
-
-
-def lose_game():
-    global game_running
-    print("\n=== YOU DIED ===")
-    print("Try again? (yes/no)")
-    answer = input("> ")
-    if answer.lower() == "yes":
-        restart()
-    else:
-        game_running = False
-
-
-def restart():
-    global player_health, player_damage, player_defense, current_location
-    global inventory, has_bone, has_ink, has_wrench, has_plush
-    global artist_done, abyss_done, lower_done, music_done
-    global workshop_done, projectionist_done, alice_done
-
-    player_health = 10
-    player_damage = 2
-    player_defense = 0
-    current_location = "Safe House"
-    inventory = []
-    has_bone = False
-    has_ink = False
-    has_wrench = False
-    has_plush = False
-    artist_done = False
-    abyss_done = False
-    lower_done = False
-    music_done = False
-    workshop_done = False
-    projectionist_done = False
-    alice_done = False
-
-    print("\nStarting over...")
-    game_loop()
-
-
-def show_room():
-    global player_health, player_damage, player_defense
-    global has_ink, has_wrench, has_plush
-    global artist_done, abyss_done, lower_done, music_done
-    global workshop_done, projectionist_done, alice_done
-
-    if current_location == "Safe House":
-        print("\nYou are in the Safe House. It feels okay for now.")
-
-    elif current_location == "Studio":
-        print("\nYou are in the Studio. Old drawings on the walls.")
-
-    elif current_location == "Artist Rest":
-        print("\nYou are in the Artist Rest.")
-        if artist_done == False:
-            fight("Lost One", 6, 2)
-            artist_done = True
-            player_health = player_health + 2
-            print("You found some soup and healed a little.")
-
-    elif current_location == "Abyss":
-        print("\nYou are in the Abyss. It's dark.")
-        if abyss_done == False:
-            fight("Searcher", 8, 3)
-            abyss_done = True
-
-    elif current_location == "Lower Levels":
-        print("\nYou are in the Lower Levels.")
-        if lower_done == False:
-            fight("Special Searcher", 10, 3)
-            lower_done = True
-            has_ink = True
-            inventory.append("Ink Bottle")
-            print("You got the Ink Bottle.")
-
-    elif current_location == "Projectionist Floor":
-        print("\nYou entered the Projectionist Floor.")
-        if projectionist_done == False:
-            projectionist_fight()
-            projectionist_done = True
-
-    elif current_location == "Music Department":
-        print("\nYou are in the Music Department.")
-        if music_done == False:
-            fight("Sammy", 14, 4)
-            music_done = True
-            player_damage = player_damage + 1
-            print("You feel a bit stronger.")
-
-    elif current_location == "Tunnels":
-        print("\nYou are in the Tunnels.")
-        fight("Wilson Follower", 11, 3)
-
-    elif current_location == "Gent Workshop":
-        print("\nYou are in the Gent Workshop.")
-        if workshop_done == False:
-            fight("Wilson Follower", 12, 3)
-            workshop_done = True
-            has_wrench = True
-            inventory.append("Wrench")
-            player_defense = player_defense + 1
-            print("You got the Wrench.")
-
-    elif current_location == "Angel Stage":
-        print("\nYou are on the Angel Stage...")
-        if alice_done == False:
-            fight("Cursed Alice", 22, 5)
-            alice_done = True
-            has_plush = True
-            inventory.append("Bendy Plush")
-            player_damage = player_damage + 2
-            print("You somehow got the Bendy Plush.")
-
-    elif current_location == "Ink Machine":
-        check_win()
-
-    else:
-        print("\nYou are somewhere... (this room is not finished)")
-
-
-def move():
-    global current_location
-
-    print("\nWhere do you want to go?")
-
-    if current_location == "Safe House":
-        print("Options: Studio, Artist Rest")
-    elif current_location == "Studio":
-        print("Options: Safe House, Artist Rest, Abyss")
-    elif current_location == "Artist Rest":
-        print("Options: Studio, Abyss")
-    elif current_location == "Abyss":
-        print("Options: Studio, Lower Levels, Projectionist Floor")
-    elif current_location == "Lower Levels":
-        print("Options: Abyss, Music Department, Gent Workshop")
-    elif current_location == "Projectionist Floor":
-        print("Options: Abyss")
-    elif current_location == "Music Department":
-        print("Options: Lower Levels, Tunnels")
-    elif current_location == "Tunnels":
-        print("Options: Music Department, Gent Workshop")
-    elif current_location == "Gent Workshop":
-        print("Options: Lower Levels, Tunnels, Angel Stage")
-    elif current_location == "Angel Stage":
-        print("Options: Gent Workshop, Ink Machine")
-    elif current_location == "Ink Machine":
-        print("You are at the end.")
-    else:
-        print("Nowhere to go really.")
-
-    new_place = input("Type the place: ")
-    current_location = new_place
-    # I know this is not perfect but it works for now
-
-
-def game_loop():
-    global game_running
-
-    while game_running:
-        show_stats()
-        show_room()
-
-        print("\nWhat do you want to do?")
-        print("1. Move")
-        print("2. Inventory")
-        print("3. Quit")
-
-        choice = input("> ")
-
-        if choice == "1":
-            move()
-        elif choice == "2":
-            show_inventory()
-        elif choice == "3":
-            game_running = False
-            print("Game closed.")
+    elif loc == "Ink Machine":
+        if bone and ink and wrench and plush:
+            print("put items in")
+            print("machine stops")
+            print("free")
+            print("YOU WIN")
+            print("again? yes/no")
+            a = input("> ")
+            if a == "yes":
+                health = 4
+                dmg = 1
+                def_ = 0
+                loc = "Safe House"
+                bag = []
+                bone = False
+                ink = False
+                wrench = False
+                plush = False
+                code = False
+                pipe = False
+                pan = False
+                tommy = False
+                art = False
+                ab = False
+                low = False
+                mus = False
+                work = False
+                proj = False
+                port = False
+                sam = False
+                ali = False
+                f414 = False
+                print("restart")
+            else:
+                run = False
         else:
-            print("Invalid option.")
+            print("missing stuff")
+            print("need bone ink wrench plush")
 
+    else:
+        print("not ready")
 
-# start
-print("Henry never came.")
-print("You are Boris. The cycle is broken.")
-print("You have to explore the machine alone now...\n")
+    if health <= 0:
+        print("YOU DIED")
+        print("again? yes/no")
+        a = input("> ")
+        if a == "yes":
+            health = 4
+            dmg = 1
+            def_ = 0
+            loc = "Safe House"
+            bag = []
+            bone = False
+            ink = False
+            wrench = False
+            plush = False
+            code = False
+            pipe = False
+            pan = False
+            tommy = False
+            art = False
+            ab = False
+            low = False
+            mus = False
+            work = False
+            proj = False
+            port = False
+            sam = False
+            ali = False
+            f414 = False
+            print("restart")
+        else:
+            run = False
 
-game_loop()
+    if run == False:
+        break
+
+    print()
+    print("1 Move")
+    print("2 Items")
+    print("3 Quit")
+    c = input("> ")
+
+    if c == "1":
+        print("where?")
+        if loc == "Safe House":
+            print("Studio / Artist Rest")
+        elif loc == "Studio":
+            print("Safe House / Artist Rest / Abyss")
+        elif loc == "Artist Rest":
+            print("Studio / Abyss")
+        elif loc == "Abyss":
+            print("Studio / Lower Levels / Projectionist Floor")
+        elif loc == "Lower Levels":
+            print("Abyss / Music Department / Gent Workshop")
+        elif loc == "Projectionist Floor":
+            print("Abyss")
+        elif loc == "Music Department":
+            print("Lower Levels / Tunnels / Porter Floor")
+        elif loc == "Tunnels":
+            print("Music Department / Gent Workshop / Sammy Lawrence Floor")
+        elif loc == "Porter Floor":
+            print("Music Department")
+        elif loc == "Sammy Lawrence Floor":
+            print("Tunnels")
+        elif loc == "Gent Workshop":
+            print("Lower Levels / Tunnels / Angel Stage")
+        elif loc == "Angel Stage":
+            print("Gent Workshop / Floor 414 / Ink Machine")
+        elif loc == "Floor 414":
+            print("Angel Stage / Ink Machine")
+        elif loc == "Ink Machine":
+            print("end")
+        else:
+            print("idk")
+
+        new = input("type: ")
+        loc = new
+
+    elif c == "2":
+        show_bag(bag)
+
+    elif c == "3":
+        run = False
+        print("closed")
+
+    else:
+        print("no")
+
+#I putted so much effort in this project I hope you like it
