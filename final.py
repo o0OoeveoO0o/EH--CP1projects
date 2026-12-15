@@ -1,5 +1,4 @@
 #EH FINAL I hope i die WAAAAA
-# Final Project - Text Adventure
 # Computer Programming 1
 # Boris game
 
